@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PANDACAKE 訂購指南</title>
+    <!-- 引入可愛圓潤字體 Quicksand & Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* PANDACAKE 風格配色 */
+            --panda-black: #2b2b2b;
+            --panda-white: #ffffff;
+            --panda-bg: #f9f9f9;
+            --panda-pink: #f7cad0; /* 柔和粉色 */
+            --border-width: 2px;
+            --radius: 15px;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Noto Sans TC', sans-serif;
+            background-color: var(--panda-bg);
+            color: var(--panda-black);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--panda-white);
+            border: var(--border-width) solid var(--panda-black);
+            border-radius: 25px;
+            box-shadow: 6px 6px 0px var(--panda-black);
+            overflow: hidden;
+            padding-bottom: 40px;
+        }
+
+        /* 頭部設計 */
+        header {
+            background-color: var(--panda-black);
+            color: var(--panda-white);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: var(--border-width) solid var(--panda-black);
+        }
+        
+        header h1 { 
+            margin: 0; 
+            font-size: 2rem; 
+            letter-spacing: 2px; 
+        }
+        
+        header p { margin-top: 10px; font-weight: 500; color: var(--panda-pink); }
+
+        .content { padding: 25px; }
+
+        /* 標題樣式 */
+        h2 {
+            text-align: center;
+            background: var(--panda-black);
+            color: var(--panda-white);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            margin: 30px auto 20px;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 圖片展示網格 */
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+        }
+        .style-card {
+            border: var(--border-width) solid var(--panda-black);
+            border-radius: var(--radius);
+            overflow: hidden;
+            text-align: center;
+            background: #fff;
+        }
+        .style-card img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-bottom: var(--border-width) solid var(--panda-black);
+        }
+        .style-card p { font-weight: bold; margin: 10px 0; font-size: 0.9rem; }
+
+        /* 表單元素 */
+        .form-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 1rem; }
+        
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border: var(--border-width) solid var(--panda-black);
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background: #fff;
+            color: var(--panda-black);
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--panda-pink);
+        }
+
+        /* 夾心 Grid */
+        .filling-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .radio-box { position: relative; }
+        .radio-box input { position: absolute; opacity: 0; }
+        .radio-box label {
+            display: block;
+            border: var(--border-width) solid var(--panda-black);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff;
+        }
+        .radio-box input:checked + label {
+            background-color: var(--panda-black);
+            color: var(--panda-white);
+            transform: translate(2px, 2px);
+        }
+
+        /* --- 蠟燭區塊 --- */
+        .candle-section-title {
+            text-align: center;
+            margin: 25px 0 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 10px;
+        }
+
+        /* 數字輸入盤 */
+        .number-pad {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* 一排5個 */
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .num-box { text-align: center; }
+        .num-box span {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .num-box input {
+            text-align: center;
+            padding: 5px !important; 
+        }
+
+        /* 造型蠟燭 Grid */
+        .fancy-candle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+        }
+        .candle-card {
+            border: var(--border-width) solid var(--panda-black);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            background: #fff;
+            transition: transform 0.2s;
+        }
+        .candle-card:hover { transform: translateY(-3px); }
+        .candle-img-box {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background-color: #eee;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+        .candle-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .candle-name { font-size: 0.9rem; font-weight: bold; display: block; }
+        .candle-price { font-size: 0.8rem; color: #888; display: block; margin-bottom: 5px; }
+        .candle-input { padding: 5px !important; text-align: center; }
+
+        /* 注意事項 */
+        .notice-box {
+            background-color: var(--panda-white);
+            border: var(--border-width) solid var(--panda-black);
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-top: 20px;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        .notice-box.danger {
+            background-color: #fff0f0;
+            border-color: var(--panda-black);
+        }
+        .notice-box.danger strong { color: #d64045; }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--panda-black);
+            color: var(--panda-white);
+            padding: 18px;
+            border: 2px solid var(--panda-black);
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: var(--panda-white);
+            color: var(--panda-black);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 30px;
+            color: #888;
+        }
+        
+        .alert-text { color: #e63946; font-size: 0.85rem; display: none; margin-top: 5px; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🐼 PANDACAKE</h1>
+        <p>訂購指南 & 選單確認</p>
+    </header>
+
+    <div class="content">
+        <!-- 款式展示 -->
+        <section>
+            <h2>一般客製蛋糕款式</h2>
+            <div class="style-grid">
+                <!-- 【請換圖】款式圖片 -->
+                <div class="style-card">
+                    <img src="https://i.meee.com.tw/IAb9e9B.webp" alt="擠花款">
+                    <p>擠花款</p>
+                </div>
+                <div class="style-card">
+                    <img src="https://i.meee.com.tw/FeEnarx.webp" alt="手繪款">
+                    <p>手繪款</p>
+                </div>
+                <div class="style-card">
+                    <img src="https://i.meee.com.tw/yJUnZDb.webp" alt="造型款">
+                    <p>造型款</p>
+                </div>
+            </div>
+            <div class="notice-box">
+                <strong>四寸漢堡盒說明：</strong>只接受「繪圖款」，無附托刀。
+            </div>
+        </section>
+
+        <!-- 訂購表單 -->
+        <section>
+            <h2>填寫訂購內容</h2>
+            
+            <div class="form-group">
+                <label>訂購人姓名 / LINE 名稱</label>
+                <input type="text" id="custName" placeholder="請填寫以便我們核對">
+            </div>
+
+            <div class="form-group">
+                <label>取貨日期與時間</label>
+                <input type="text" id="pickupTime" placeholder="例如：12/20 14:00">
+            </div>
+
+            <div class="form-group">
+                <label>蛋糕尺寸</label>
+                <select id="cakeSize" onchange="updateRules()">
+                    <option value="四寸">四寸</option>
+                    <option value="六寸">六寸</option>
+                    <option value="四寸漢堡盒">四寸漢堡盒 (限繪圖/無托刀)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>蛋糕夾心 <span id="filling-hint" style="color:var(--panda-pink); font-size:0.9rem;">(可選 2 款)</span></label>
+                <div class="filling-grid">
+                    <div class="radio-box">
+                        <input type="checkbox" id="fill1" name="filling" value="巧克力脆" onclick="checkLimit(this)">
+                        <label for="fill1">巧克力脆</label>
+                    </div>
+                    <div class="radio-box">
+                        <input type="checkbox" id="fill2" name="filling" value="草莓果醬" onclick="checkLimit(this)">
+                        <label for="fill2">草莓果醬</label>
+                    </div>
+                    <div class="radio-box">
+                        <input type="checkbox" id="fill3" name="filling" value="藍莓果醬" onclick="checkLimit(this)">
+                        <label for="fill3">藍莓果醬</label>
+                    </div>
+                    <div class="radio-box">
+                        <input type="checkbox" id="fill4" name="filling" value="香草布丁" onclick="checkLimit(this)">
+                        <label for="fill4">香草布丁</label>
+                    </div>
+                    <div class="radio-box">
+                        <input type="checkbox" id="fill5" name="filling" value="當季水果" onclick="checkLimit(this)">
+                        <label for="fill5">當季水果</label>
+                    </div>
+                    <div class="radio-box">
+                        <input type="checkbox" id="fill6" name="filling" value="焦糖醬" onclick="checkLimit(this)">
+                        <label for="fill6">焦糖醬</label>
+                    </div>
+                    <div class="radio-box">
+                        <input type="checkbox" id="fill7" name="filling" value="巧克力醬" onclick="checkLimit(this)">
+                        <label for="fill7">巧克力醬</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>包裝盒選擇</label>
+                <select id="packaging">
+                    <option value="基礎款-手提半開窗">基礎款 - 手提半開窗 (免費)</option>
+                    <option value="升級款-透明緞帶裝">升級款 - 透明緞帶裝 (+$30)</option>
+                </select>
+                <p id="burger-alert" class="alert-text">* 漢堡盒固定為專屬包裝，無法更換</p>
+            </div>
+
+            <div class="form-group">
+                <label>餐具加購</label>
+                <div style="background:#eee; padding:10px; border-radius:10px; margin-bottom:10px; font-size:0.9rem;">
+                    * 隨貨附贈：5盤5叉 (一般款多附1托刀)
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                    <span>盤叉組 ($20/組)</span>
+                    <input type="number" id="exPlate" style="width:80px;" min="0" value="0">
+                </div>
+                <div style="display:flex; justify-content:space-between;" id="knife-row">
+                    <span>托刀 ($10/支)</span>
+                    <input type="number" id="exKnife" style="width:80px;" min="0" value="0">
+                </div>
+            </div>
+
+            <!-- 蠟燭區塊 -->
+            <div class="form-group">
+                <label>蠟燭選購 (請填寫數量)</label>
+                
+                <div class="candle-section-title">數字蠟燭 ($15/支)</div>
+                
+                <!-- 【重要修改】0-9 合照：已強制設定寬度為 320px，不會再變大了 -->
+                <!-- 請把下面的 src="..." 換成您的 0-9 蠟燭合照 -->
+                <img src="https://i.meee.com.tw/KE1mZ1a.webp" 
+                     alt="數字蠟燭合照"
+                     style="width: 100%; max-width: 320px; display: block; margin: 0 auto 20px; border-radius:15px; border:2px solid #2b2b2b;">
+                
+                <!-- 0-9 輸入盤 -->
+                <div class="number-pad">
+                    <div class="num-box"><span>0</span><input type="number" id="c0" min="0" placeholder="0"></div>
+                    <div class="num-box"><span>1</span><input type="number" id="c1" min="0" placeholder="0"></div>
+                    <div class="num-box"><span>2</span><input type="number" id="c2" min="0" placeholder="0"></div>
+                    <div class="num-box"><span>3</span><input type="number" id="c3" min="0" placeholder="0"></div>
+                    <div class="num-box"><span>4</span><input type="number" id="c4" min="0" placeholder="0"></div>
+                    <div class="num-box"><span>5</span><input type="number" id="c5" min="0" placeholder="0"></div>
+                    <div class="num-box"><span>6</span><input type="number" id="c6" min="0" placeholder="0"></div>
+                    <div class="num-box"><span>7</span><input type="number" id="c7" min="0" placeholder="0"></div>
+                    <div class="num-box"><span>8</span><input type="number" id="c8" min="0" placeholder="0"></div>
+                    <div class="num-box"><span>9</span><input type="number" id="c9" min="0" placeholder="0"></div>
+                </div>
+
+                <!-- 造型蠟燭：各自有照片 -->
+                <div class="candle-section-title" style="margin-top:30px;">造型蠟燭</div>
+                <div class="fancy-candle-grid">
+                    
+                    <!-- 【請換圖】請更換下方造型蠟燭的圖片連結 -->
+                    <div class="candle-card">
+                        <div class="candle-img-box"><img src="https://i.meee.com.tw/MVwVN7m.webp" alt="粉色愛心"></div>
+                        <span class="candle-name">粉色愛心</span>
+                        <span class="candle-price">$15</span>
+                        <input type="number" id="cpink" class="candle-input" min="0" value="0">
+                    </div>
+
+                    <div class="candle-card">
+                        <div class="candle-img-box"><img src="https://i.meee.com.tw/azKE9WP.webp" alt="黑色愛心"></div>
+                        <span class="candle-name">黑色愛心</span>
+                        <span class="candle-price">$15</span>
+                        <input type="number" id="cblack" class="candle-input" min="0" value="0">
+                    </div>
+
+                    <div class="candle-card">
+                        <div class="candle-img-box"><img src="https://i.meee.com.tw/ukPMOYF.webp" alt="黑色蝴蝶結"></div>
+                        <span class="candle-name">黑色蝴蝶結</span>
+                        <span class="candle-price">$15</span>
+                        <input type="number" id="cbow" class="candle-input" min="0" value="0">
+                    </div>
+
+                    <div class="candle-card">
+                        <div class="candle-img-box"><img src="https://i.meee.com.tw/h7NhH87.webp" alt="雙色愛心"></div>
+                        <span class="candle-name">雙色愛心</span>
+                        <span class="candle-price">$15</span>
+                        <input type="number" id="ctwo" class="candle-input" min="0" value="0">
+                    </div>
+
+                    <div class="candle-card">
+                        <div class="candle-img-box"><img src="https://i.meee.com.tw/UFOiVIF.webp" alt="珠光白"></div>
+                        <span class="candle-name">珠光白</span>
+                        <span class="candle-price">$10</span>
+                        <input type="number" id="cpearl" class="candle-input" min="0" value="0">
+                    </div>
+
+                    <div class="candle-card">
+                        <div class="candle-img-box"><img src="https://i.meee.com.tw/2C6yEd1.webp" alt="銀彎彎"></div>
+                        <span class="candle-name">銀彎彎</span>
+                        <span class="candle-price">$15</span>
+                        <input type="number" id="csilver" class="candle-input" min="0" value="0">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 注意事項 -->
+            <h2>訂購須知</h2>
+            <div class="notice-box">
+                <ul>
+                    <li>蛋糕體：動物鮮奶油 / 裝飾：奶油霜</li>
+                    <li>保存期限：冷藏 2 天 (含取貨日)</li>
+                    <li><strong>付款方式：轉帳</strong></li>
+                    <li><strong>無店面！無宅配！僅自取！</strong><br>地點：高雄市保生路228號美廉社</li>
+                    <li>手工製作皆有痕跡，售出不退。</li>
+                </ul>
+            </div>
+
+            <div class="notice-box danger">
+                <strong>🚛 運送超重要叮嚀</strong>
+                <ul>
+                    <li><strong>怕熱！</strong> 超過10分鐘路程請自備保冷袋+保冷磚。</li>
+                    <li>機車請放腳踏墊或後座手持，<strong>請勿掛把手</strong>。</li>
+                    <li>取貨確認無誤後，運送風險請自行承擔。</li>
+                </ul>
+            </div>
+
+            <button class="btn-submit" onclick="generateOrder()">複製訂購單 (傳給 PANDACAKE)</button>
+
+        </section>
+    </div>
+    
+    <footer>© PANDACAKE 訂購指南</footer>
+</div>
+
+<script>
+    let maxFillings = 2;
+
+    function updateRules() {
+        const size = document.getElementById("cakeSize").value;
+        const hint = document.getElementById("filling-hint");
+        const packaging = document.getElementById("packaging");
+        const alertText = document.getElementById("burger-alert");
+        const allChecks = document.querySelectorAll('input[name="filling"]');
+
+        allChecks.forEach(c => c.checked = false);
+
+        if(size === "四寸漢堡盒") {
+            maxFillings = 1;
+            hint.innerText = "(漢堡盒限選 1 款)";
+            packaging.disabled = true;
+            packaging.value = "基礎款-手提半開窗";
+            alertText.style.display = "block";
+        } else {
+            maxFillings = 2;
+            hint.innerText = "(可選 2 款)";
+            packaging.disabled = false;
+            alertText.style.display = "none";
+        }
+    }
+
+    function checkLimit(checkbox) {
+        const checked = document.querySelectorAll('input[name="filling"]:checked');
+        if(checked.length > maxFillings) {
+            checkbox.checked = false;
+            alert("不好意思，此款尺寸最多只能選 " + maxFillings + " 種夾心喔！");
+        }
+    }
+
+    function generateOrder() {
+        const name = document.getElementById("custName").value;
+        const time = document.getElementById("pickupTime").value;
+        const size = document.getElementById("cakeSize").value;
+        
+        let fillings = [];
+        document.querySelectorAll('input[name="filling"]:checked').forEach(c => fillings.push(c.value));
+        let fillStr = fillings.length ? fillings.join(" + ") : "未選擇";
+
+        let pack = document.getElementById("packaging").value;
+        if(size === "四寸漢堡盒") pack = "漢堡盒專屬包裝";
+
+        let plate = document.getElementById("exPlate").value;
+        let knife = document.getElementById("exKnife").value;
+
+        // 蠟燭統計
+        let candleDetails = "";
+        
+        // 數字
+        for(let i=0; i<=9; i++){
+            let q = document.getElementById("c"+i).value;
+            if(q > 0) candleDetails += `數字${i} x ${q}支\n`;
+        }
+
+        // 造型
+        const fancy = [
+            {id:'cpink', n:'粉色愛心'},
+            {id:'cblack', n:'黑色愛心'},
+            {id:'cbow', n:'黑色蝴蝶結'},
+            {id:'ctwo', n:'雙色愛心'},
+            {id:'cpearl', n:'珠光白'},
+            {id:'csilver', n:'銀彎彎'}
+        ];
+        fancy.forEach(item => {
+            let q = document.getElementById(item.id).value;
+            if(q > 0) candleDetails += `${item.n} x ${q}支\n`;
+        });
+
+        if(candleDetails === "") candleDetails = "無加購蠟燭";
+
+        const text = `
+🐼 PANDACAKE 訂購單
+---------------------
+姓名/Line：${name}
+取貨時間：${time}
+---------------------
+【蛋糕內容】
+尺寸：${size}
+夾心：${fillStr}
+包裝：${pack}
+---------------------
+【加購項目】
+盤叉組：${plate} 組
+托刀：${knife} 支
+
+【蠟燭清單】
+${candleDetails}
+---------------------
+已確認閱讀運送須知，感謝您的訂購！
+`;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("訂單已複製！請貼上傳送給我們 🐼");
+        }).catch(() => {
+            alert("複製失敗，請手動截圖");
+        });
+    }
+</script>
+
+</body>
+</html>
